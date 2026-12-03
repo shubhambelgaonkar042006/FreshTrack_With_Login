@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreshTrack | Account</title><link rel="stylesheet" href="/static/style.css">
+<style>
+body{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#eff7f0,#f7faf7)}
+.auth-card{width:min(430px,100%);background:white;border:1px solid #e5eee7;border-radius:18px;padding:30px;box-shadow:0 18px 55px #183b2514}
+.auth-brand{font-size:25px;font-weight:800;color:#247a54;margin-bottom:8px}.auth-card h1{font-size:25px;margin:20px 0 6px}.auth-card p{font-size:13px;line-height:1.6}.auth-card label{display:flex;flex-direction:column;gap:7px;margin:15px 0;color:#526258;font-size:12px;font-weight:650}.auth-card input{width:100%;font-size:14px}.auth-card button{width:100%;margin-top:8px;padding:12px}.auth-error{background:#fff0f0;color:#b43d3d;padding:10px;border-radius:8px;font-size:12px}.auth-foot{text-align:center;margin-top:18px;font-size:12px}.auth-foot a{color:#247a54;font-weight:700}
+</style></head><body>
+<section class="auth-card">
+<div class="auth-brand">♻ FreshTrack</div><small>FOOD WASTE & EXPIRY MANAGEMENT</small>
+{% if mode == 'register' %}<h1>Create your account</h1><p>Register to manage your own food inventory and expiry alerts.</p>
+<form method="post">
+<label>Full name<input name="name" required maxlength="80" autocomplete="name" placeholder="Enter your name"></label>
+<label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+<button type="submit">Create account</button></form>
+<div class="auth-foot">Already registered? <a href="{{ url_for('login') }}">Log in</a></div>
+{% else %}<h1>Welcome back</h1><p>Log in to continue to your FreshTrack dashboard.</p>
+<form method="post">
+<label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Enter your password"></label>
+<button type="submit">Log in</button></form>
+<div class="auth-foot">New to FreshTrack? <a href="{{ url_for('register') }}">Create an account</a></div>{% endif %}
+{% if error %}<p class="auth-error">{{ error }}</p>{% endif %}
+</section></body></html>
